@@ -1,0 +1,64 @@
+/* Layout de la actividad 6: utiliza el UI Kit sin duplicarlo. */
+.navegacion ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+}
+.navegacion a {
+    display: block;
+    color: var(--blanco);
+    padding: 0.6rem 0.9rem;
+    border-radius: 6px;
+    text-decoration: none;
+}
+.navegacion a:hover, .navegacion a[aria-current="page"] {
+    background-color: var(--blanco);
+    color: var(--primario);
+}
+.dashboard, .resumen-grid { display: grid; gap: 1rem; }
+.dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dashboard .tarjeta { margin-bottom: 0; }
+.resumen-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    list-style: none;
+    padding: 0;
+}
+.resumen-grid .tarjeta { margin: 0; }
+.numero { display: block; font-size: 2rem; color: var(--primario); font-weight: bold; }
+main > section { margin-bottom: 1.5rem; }
+form, fieldset { width: 100%; min-width: 0; }
+fieldset { padding: 1rem; border: 1px solid var(--borde); border-radius: 7px; margin: 0 0 1rem; }
+legend { font-weight: bold; padding: 0 0.4rem; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1rem; }
+.form-grid > .campo { margin: 0; }
+.ancho-completo { grid-column: 1 / -1; }
+.opciones { display: flex; flex-wrap: wrap; gap: 1rem; }
+.opciones p { margin: 0; }
+input[type="radio"] { accent-color: var(--primario); }
+input[type="radio"]:focus { outline: 2px solid var(--primario); outline-offset: 2px; }
+.tabla { width: 100%; border-collapse: collapse; table-layout: fixed; overflow-wrap: anywhere; }
+.tabla caption { text-align: left; font-weight: bold; padding-bottom: 0.8rem; }
+.tabla th, .tabla td { padding: 0.75rem; border-bottom: 1px solid #d7e2db; text-align: left; vertical-align: top; }
+.tabla th { background-color: var(--primario); color: var(--blanco); }
+.tabla tbody tr:nth-child(even) { background-color: var(--fondo); }
+.rotulo-movil { display: none; }
+@media (min-width: 768px) and (max-width: 1023px) {
+    .resumen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Pantallas menores a 768px: una columna y tabla en formato de fichas. */
+@media (max-width: 767px) {
+    .navegacion ul, .opciones { flex-direction: column; }
+    .navegacion a { width: 100%; }
+    .dashboard, .resumen-grid, .form-grid { grid-template-columns: 1fr; }
+    .tabla, .tabla tbody { display: block; width: 100%; }
+    .tabla caption { display: block; }
+    .tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    .tabla tbody tr { display: block; margin-bottom: 0.8rem; border: 1px solid var(--borde); border-radius: 7px; padding: 0.5rem; }
+    .tabla td { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 0.5rem; padding: 0.45rem; }
+    .tabla td:last-child { border-bottom: 0; }
+    .rotulo-movil { display: inline; font-weight: bold; }
+    fieldset { padding: 0.65rem; }
+}
