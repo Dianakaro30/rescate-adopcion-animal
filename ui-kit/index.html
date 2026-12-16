@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librería UI | Rescate Animal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="contenedor">
+            <p class="marca">Sistema de Control de Rescate y Adopción Animal</p>
+            <h1>Librería de componentes UI</h1>
+            <p>Actividad 5 · Catálogo de estilos reutilizables</p>
+        </div>
+    </header>
+    <main class="contenedor">
+        <section class="tarjeta" aria-labelledby="paleta">
+            <h2 id="paleta">1. Paleta y tipografía</h2>
+            <p>Arial, Helvetica, sans-serif. Colores definidos mediante variables CSS.</p>
+            <div class="muestras">
+                <div class="muestra"><span class="color color-primario"></span>Primario<br>#25634c</div>
+                <div class="muestra"><span class="color color-secundario"></span>Secundario<br>#475569</div>
+                <div class="muestra"><span class="color color-exito"></span>Éxito<br>#166534</div>
+                <div class="muestra"><span class="color color-error"></span>Error<br>#b91c1c</div>
+                <div class="muestra"><span class="color color-advertencia"></span>Advertencia<br>#92400e</div>
+            </div>
+        </section>
+        <section class="tarjeta" aria-labelledby="botones">
+            <h2 id="botones">2. Botones</h2>
+            <p>Pruebe pasando el cursor o utilizando la tecla Tab para ver el enfoque.</p>
+            <div class="acciones">
+                <button type="button" class="btn btn-primario">Registrar rescate</button>
+                <button type="button" class="btn btn-secundario">Consultar</button>
+                <button type="button" class="btn btn-peligro">Eliminar</button>
+            </div>
+        </section>
+        <section class="tarjeta" aria-labelledby="formulario">
+            <h2 id="formulario">3. Campos de formulario</h2>
+            <div class="campo">
+                <label for="nombre">Nombre provisional del animal</label>
+                <input class="control" type="text" id="nombre" placeholder="Ejemplo: Luna">
+            </div>
+            <div class="campo">
+                <label for="especie">Categoría del animal</label>
+                <select class="control" id="especie">
+                    <option value="">Seleccione una categoría</option>
+                    <option>Perro</option><option>Gato</option><option>Fauna silvestre</option>
+                </select>
+            </div>
+        </section>
+        <section aria-labelledby="tarjetas">
+            <h2 id="tarjetas">4. Tarjeta de un caso</h2>
+            <article class="tarjeta">
+                <h3>R-001 · Luna</h3>
+                <p>Especie: Perro</p>
+                <p>Estado: En tratamiento</p>
+                <span class="etiqueta urgencia-alta">Alta</span>
+            </article>
+        </section>
+        <section class="tarjeta" aria-labelledby="alertas">
+            <h2 id="alertas">5. Etiquetas de urgencia</h2>
+            <span class="etiqueta urgencia-alta">Alta</span>
+            <span class="etiqueta urgencia-media">Media</span>
+            <span class="etiqueta urgencia-baja">Baja</span>
+            <p>El texto identifica la urgencia incluso sin distinguir los colores.</p>
+        </section>
+    </main>
+    <footer class="pie">
+        <p>Proyecto académico · Desarrollo de Sistemas Informáticos · Unidad 3</p>
+        <p>Diana Carolina Quiroga Chancay · Paralelo A</p>
+    </footer>
+</body>
+</html>

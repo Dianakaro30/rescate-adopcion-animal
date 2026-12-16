@@ -1,0 +1,111 @@
+/* 1. Variables y estilos generales */
+:root {
+    --primario: #25634c;
+    --secundario: #475569;
+    --exito: #166534;
+    --error: #b91c1c;
+    --advertencia: #92400e;
+    --fondo: #f2f6f3;
+    --blanco: #ffffff;
+    --texto: #20342c;
+    --borde: #a5b5ad;
+    --radio: 10px;
+    --sombra: 0 3px 10px rgba(32, 52, 44, 0.10);
+    --fuente: Arial, Helvetica, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+    margin: 0;
+    background-color: var(--fondo);
+    color: var(--texto);
+    font-family: var(--fuente);
+    line-height: 1.55;
+}
+h1, h2, h3 { line-height: 1.25; }
+h1 { margin: 0.4em 0; }
+h2 { color: var(--primario); margin-top: 0; }
+p { margin: 0 0 1rem; }
+a { color: var(--primario); }
+.contenedor { width: 92%; max-width: 1100px; margin: 0 auto; }
+.encabezado { background-color: var(--primario); color: var(--blanco); padding: 1.6rem 0; }
+.marca { font-weight: bold; margin-bottom: 0.4rem; }
+main { padding: 1.5rem 0; }
+.pie { border-top: 1px solid var(--borde); text-align: center; padding: 1rem; font-size: 0.9rem; }
+.pie p { margin: 0.25rem 0; }
+/* 2. Botones: clase común y variantes */
+.btn {
+    display: inline-block;
+    padding: 0.7rem 1rem;
+    border: 2px solid transparent;
+    border-radius: 7px;
+    font: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    color: var(--blanco);
+    cursor: pointer;
+}
+.btn-primario { background-color: var(--primario); }
+.btn-secundario { background-color: var(--secundario); }
+.btn-peligro { background-color: var(--error); }
+.btn-primario:hover { background-color: #184734; }
+.btn-secundario:hover { background-color: #334155; }
+.btn-peligro:hover { background-color: #991b1b; }
+.btn:focus, a:focus { outline: 3px solid #b66a12; outline-offset: 3px; }
+.acciones { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+/* 3. Formularios. El selector de atributo evita estilizar los radio como texto. */
+.campo { display: block; margin: 0 0 1rem; }
+.campo > label { display: block; font-weight: bold; margin-bottom: 0.3rem; }
+.control, input[type="text"].control, select.control, textarea.control {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+    padding: 0.75rem;
+    font: inherit;
+    color: var(--texto);
+    background-color: var(--blanco);
+}
+.control:focus {
+    border-color: var(--primario);
+    outline: 2px solid var(--primario);
+    box-shadow: 0 0 0 4px rgba(37, 99, 76, 0.15);
+}
+textarea.control { resize: vertical; }
+/* 4. Tarjetas y etiquetas de urgencia */
+.tarjeta {
+    min-width: 0;
+    background-color: var(--blanco);
+    border: 1px solid #d7e2db;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    overflow-wrap: anywhere;
+}
+.tarjeta > h3 { margin-top: 0; }
+.tarjeta > :last-child { margin-bottom: 0; }
+.etiqueta {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.88rem;
+    font-weight: bold;
+}
+.urgencia-alta { color: var(--error); background-color: #fee2e2; }
+.urgencia-media { color: var(--advertencia); background-color: #fef3c7; }
+.urgencia-baja { color: var(--exito); background-color: #dcfce7; }
+/* 5. Organización del catálogo demostrativo */
+.muestras { display: flex; flex-wrap: wrap; gap: 1rem; }
+.muestra { flex: 1 1 140px; min-width: 0; }
+.color { display: block; height: 48px; border-radius: 6px; margin-bottom: 0.4rem; }
+.color-primario { background-color: var(--primario); }
+.color-secundario { background-color: var(--secundario); }
+.color-exito { background-color: var(--exito); }
+.color-error { background-color: var(--error); }
+.color-advertencia { background-color: var(--advertencia); }
+@media (max-width: 767px) {
+    .acciones { flex-direction: column; }
+    .acciones .btn { width: 100%; }
+    .tarjeta { padding: 1rem; }
+}
